@@ -35,3 +35,17 @@ jobs:
           S3_BUCKET_NAME: dummy-bucket
           PORT: 3001
         run: npm test
+
+      - name: Verify Instance 1 Starts
+        run: |
+          PORT=3001 INSTANCE_ID=instance-1 node src/server.js &
+          sleep 3
+          curl -f http://localhost:3001/health
+          kill %1
+
+      - name: Verify Instance 2 Starts
+        run: |
+          PORT=3002 INSTANCE_ID=instance-2 node src/server.js &
+          sleep 3
+          curl -f http://localhost:3002/health
+          kill %1
